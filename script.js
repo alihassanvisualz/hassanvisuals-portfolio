@@ -58,7 +58,7 @@
   /* ================= Work ================= */
   const items = Array.isArray(S.work) ? S.work : [];
   const cats = ["All", ...(S.categories || [...new Set(items.map(i => i.category))])];
-  const tints = ["rgba(200,255,46,.16)", "rgba(61,214,255,.14)", "rgba(255,122,61,.14)", "rgba(178,140,255,.15)", "rgba(255,95,143,.13)"];
+  const tints = ["rgba(214,180,124,.12)", "rgba(140,165,200,.11)", "rgba(190,170,150,.10)", "rgba(160,160,175,.10)", "rgba(200,190,170,.09)"];
   const grid = $("#workGrid"), filters = $("#filters");
   let active = "All";
 
