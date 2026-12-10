@@ -1,24 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hassan Visuals | Ali Hassan, Sports &amp; Social Media Video Editor</title>
-<meta name="description" content="Ali Hassan (Hassan Visuals) is a video editor and graphic designer for sports highlights, Reels, YouTube, ads and AI videos. Premiere Pro, After Effects, DaVinci Resolve, CapCut and Photoshop.">
+<meta name="description" content="Ali Hassan (Hassan Visuals) edits sports highlights, Reels, YouTube videos, ads and AI videos, and designs thumbnails and posters. Premiere Pro, After Effects, DaVinci Resolve, CapCut, Photoshop.">
 <link rel="canonical" href="https://hassanvisuals.com/">
-<meta name="theme-color" content="#0a0b0d">
+<meta name="theme-color" content="#08090a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Hassan Visuals">
 <meta property="og:url" content="https://hassanvisuals.com/">
-<meta property="og:title" content="Hassan Visuals | Sports &amp; Social Media Video Editor">
-<meta property="og:description" content="Sports highlights, Reels, ads, AI videos and design by Ali Hassan.">
+<meta property="og:title" content="Hassan Visuals | Ali Hassan, Video Editor">
+<meta property="og:description" content="Sports highlights, Reels, ads and AI videos, edited to keep people watching.">
+<meta property="og:image" content="https://hassanvisuals.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script>document.documentElement.classList.replace('no-js','js')</script>
 
 <script type="application/ld+json">
 {
@@ -26,6 +29,7 @@
   "@type": "ProfessionalService",
   "name": "Hassan Visuals",
   "url": "https://hassanvisuals.com/",
+  "description": "Video editing, motion graphics, AI video and graphic design for sports teams, creators and brands.",
   "founder": {
     "@type": "Person",
     "name": "Ali Hassan",
@@ -43,198 +47,276 @@
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="topbar">
-  <a href="#reel" class="brand" aria-label="Hassan Visuals home">
-    <span class="rec"></span>HASSAN<span>VISUALS</span>
+<!-- Intro: film leader countdown -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/></svg></div>
+  <div class="intro-num" id="introNum">3</div>
+  <div class="intro-cross"></div>
+  <p class="intro-label">Hassan Visuals · Rolling</p>
+  <button class="intro-skip" id="introSkip" type="button">Skip</button>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="logo" aria-label="Hassan Visuals, back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3v6.5h8V4h3v16h-3v-6.5H8V20H5z"/></svg>
+    <span>Hassan<b>Visuals</b></span>
   </a>
-  <div class="tc" aria-hidden="true"><span id="timecode">00:00:00:00</span></div>
-  <a class="btn btn-sm" href="#contact">Hire me</a>
+  <nav aria-label="Main">
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+  <div class="nav-right">
+    <span class="status"><i></i>Booking now</span>
+    <a class="btn btn-sm magnetic" href="#contact">Start a project</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+  </div>
 </header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <a href="#work">Work</a>
+  <a href="#services">Services</a>
+  <a href="#process">Process</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</div>
 
 <main id="main">
 
-  <!-- 01 REEL -->
-  <section id="reel" class="hero" data-clip="Reel">
-    <div class="hero-media" aria-hidden="true">
-      <div class="scanlines"></div>
-      <div class="hero-placeholder" id="heroReel"></div>
-    </div>
-    <div class="hero-inner">
-      <p class="lower-third"><span>LIVE</span>Ali Hassan · Video Editor · Pakistan → Worldwide</p>
-      <h1>Edits that<br>hit like a<br><em>last-minute goal.</em></h1>
-      <p class="lede">Sports highlights, Reels, YouTube, ads and AI videos, cut fast and graded with care. 3+ years, clients in 55+ countries.</p>
-      <div class="cta">
-        <a class="btn" id="fiverrBtn" href="https://www.fiverr.com/hasanalistrom" target="_blank" rel="noopener">Hire on Fiverr</a>
-        <a class="btn btn-ghost" href="#highlights">Watch the work</a>
+  <!-- HERO: scroll-driven frame -->
+  <section id="top" class="hero">
+    <div class="hero-sticky">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="dot"></span>Video editor · Pakistan → worldwide</p>
+        <h1 class="hero-title">
+          <span class="line"><span>Cut for</span></span>
+          <span class="line"><span>the <em>replay.</em></span></span>
+        </h1>
+        <p class="hero-sub reveal">Sports highlights, Reels, ads and AI videos, edited so people watch to the end and hit replay.</p>
       </div>
-      <ul class="stats">
-        <li><b>3+</b>years editing</li>
-        <li><b>55+</b>countries</li>
-        <li><b>24h</b>fast delivery</li>
-      </ul>
+
+      <div class="frame" id="heroFrame">
+        <div class="frame-media" id="heroMedia">
+          <div class="frame-ph">
+            <span>Showreel</span>
+            <small>Add your reel in content.js</small>
+          </div>
+        </div>
+        <div class="hud" aria-hidden="true">
+          <span class="hud-rec"><i></i>REC</span>
+          <span class="hud-tc" id="heroTc">00:00:00:00</span>
+          <span class="hud-corner tl"></span><span class="hud-corner tr"></span><span class="hud-corner bl"></span><span class="hud-corner br"></span>
+        </div>
+        <button class="frame-play magnetic" id="reelPlay" type="button" data-cursor="Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <span>Play showreel</span>
+        </button>
+      </div>
+
+      <div class="hero-foot">
+        <span>Scroll</span>
+        <span class="hero-line"></span>
+        <span>3+ yrs · 55+ countries</span>
+      </div>
     </div>
   </section>
 
-  <!-- 02 HIGHLIGHTS -->
-  <section id="highlights" class="section" data-clip="Sports">
-    <div class="sec-head">
-      <span class="tag">02 · Sports</span>
-      <h2>Match highlights &amp; recaps</h2>
-      <p>Football, cricket and basketball edits with speed ramps, slow motion, sound design and broadcast-style graphics.</p>
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Sports highlights</span><span>Reels &amp; Shorts</span><span>YouTube</span><span>Ads</span><span>AI video</span><span>Motion graphics</span><span>Color grading</span><span>Thumbnails</span>
+      <span>Sports highlights</span><span>Reels &amp; Shorts</span><span>YouTube</span><span>Ads</span><span>AI video</span><span>Motion graphics</span><span>Color grading</span><span>Thumbnails</span>
     </div>
-    <div class="grid grid-16x9" data-gallery="sports"></div>
+  </div>
+
+  <!-- WORK -->
+  <section id="work" class="section">
+    <div class="sec-head">
+      <p class="eyebrow reveal">01 — Selected work</p>
+      <h2 class="reveal">Edits that keep<br>people watching</h2>
+    </div>
+    <div class="filters reveal" role="tablist" aria-label="Filter work" id="filters"></div>
+    <div class="work-grid" id="workGrid"></div>
+    <p class="work-more reveal">More on <a href="https://www.fiverr.com/hasanalistrom" target="_blank" rel="noopener">Fiverr ↗</a></p>
   </section>
 
-  <!-- 03 REELS -->
-  <section id="reels" class="section" data-clip="Reels">
-    <div class="sec-head">
-      <span class="tag">03 · Social</span>
-      <h2>Reels, Shorts &amp; ads</h2>
-      <p>Vertical edits built for the first three seconds: hooks, captions, transitions and motion graphics that keep people watching.</p>
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <div class="sec-head split">
+      <div>
+        <p class="eyebrow reveal">02 — Services</p>
+        <h2 class="reveal">What I make</h2>
+      </div>
+      <p class="sec-lede reveal">One editor from first cut to final export, with no agency in between.</p>
     </div>
-    <div class="grid grid-9x16" data-gallery="reels"></div>
+    <div class="services" id="services-list">
+      <details class="svc reveal" open>
+        <summary><span class="svc-n">01</span><span class="svc-t">Sports highlights &amp; recaps</span><span class="svc-meta">24–48h</span><i class="svc-ico"></i></summary>
+        <div class="svc-body">
+          <p>Match recaps, player edits and season montages for football, cricket and basketball, with speed ramps, slow motion, sound design and broadcast-style graphics.</p>
+          <ul><li>Match highlights</li><li>Player mixtapes</li><li>Season montages</li><li>Vertical cut-downs</li></ul>
+        </div>
+      </details>
+      <details class="svc reveal">
+        <summary><span class="svc-n">02</span><span class="svc-t">Reels, Shorts &amp; YouTube</span><span class="svc-meta">2–4 days</span><i class="svc-ico"></i></summary>
+        <div class="svc-body">
+          <p>Edits built around a strong first three seconds: hooks, captions, pacing, transitions and color that keep viewers to the end.</p>
+          <ul><li>Reels &amp; TikToks</li><li>YouTube long-form</li><li>Vlogs</li><li>Animated captions</li></ul>
+        </div>
+      </details>
+      <details class="svc reveal">
+        <summary><span class="svc-n">03</span><span class="svc-t">Ads &amp; brand videos</span><span class="svc-meta">3–5 days</span><i class="svc-ico"></i></summary>
+        <div class="svc-body">
+          <p>Social ads and promos that sell, with motion graphics, product shots and versions sized for every platform.</p>
+          <ul><li>Meta &amp; TikTok ads</li><li>Product promos</li><li>Hook variations</li><li>9:16, 1:1, 16:9 exports</li></ul>
+        </div>
+      </details>
+      <details class="svc reveal">
+        <summary><span class="svc-n">04</span><span class="svc-t">AI videos</span><span class="svc-meta">3–5 days</span><i class="svc-ico"></i></summary>
+        <div class="svc-body">
+          <p>Cinematic scenes and product visuals generated with Higgsfield and Nano Banana, then finished in a real edit with sound and color.</p>
+          <ul><li>AI product films</li><li>AI scenes &amp; b-roll</li><li>Concept trailers</li><li>Mixed AI + live footage</li></ul>
+        </div>
+      </details>
+      <details class="svc reveal">
+        <summary><span class="svc-n">05</span><span class="svc-t">Thumbnails &amp; graphic design</span><span class="svc-meta">24h</span><i class="svc-ico"></i></summary>
+        <div class="svc-body">
+          <p>Photoshop design that gets the click: thumbnails, match-day posters, social posts and brand creatives.</p>
+          <ul><li>YouTube thumbnails</li><li>Match-day posters</li><li>Social carousels</li><li>Brand kits</li></ul>
+        </div>
+      </details>
+      <details class="svc reveal">
+        <summary><span class="svc-n">06</span><span class="svc-t">Content planning</span><span class="svc-meta">Monthly</span><i class="svc-ico"></i></summary>
+        <div class="svc-body">
+          <p>A content calendar with hooks, formats and posting rhythm, so you always know what to post next.</p>
+          <ul><li>Monthly calendar</li><li>Hook &amp; format ideas</li><li>Platform strategy</li><li>Ongoing editing retainer</li></ul>
+        </div>
+      </details>
+    </div>
   </section>
 
-  <!-- 04 AI -->
-  <section id="ai" class="section" data-clip="AI">
+  <!-- PROCESS -->
+  <section id="process" class="section process">
     <div class="sec-head">
-      <span class="tag">04 · AI Studio</span>
-      <h2>AI videos</h2>
-      <p>Concepts, product shots and cinematic scenes made with Higgsfield and Nano Banana, then finished in a real edit.</p>
+      <p class="eyebrow reveal">03 — Process</p>
+      <h2 class="reveal">From raw footage<br>to final cut</h2>
     </div>
-    <div class="grid grid-16x9" data-gallery="ai"></div>
-  </section>
-
-  <!-- 05 DESIGN -->
-  <section id="design" class="section" data-clip="Design">
-    <div class="sec-head">
-      <span class="tag">05 · Design</span>
-      <h2>Thumbnails, posters &amp; match-day graphics</h2>
-      <p>Photoshop design that gets the click and matches the brand.</p>
-    </div>
-    <div class="grid grid-design" data-gallery="design"></div>
-  </section>
-
-  <!-- 06 TOOLKIT -->
-  <section id="toolkit" class="section" data-clip="Tools">
-    <div class="sec-head">
-      <span class="tag">06 · Toolkit</span>
-      <h2>The edit bay</h2>
-    </div>
-    <ul class="tools">
-      <li><b>Premiere Pro</b><span>Main edit, pacing, multicam</span></li>
-      <li><b>After Effects</b><span>Motion graphics, titles, VFX</span></li>
-      <li><b>DaVinci Resolve</b><span>Color grading, cinematic looks</span></li>
-      <li><b>CapCut</b><span>Fast vertical edits, trends</span></li>
-      <li><b>Photoshop</b><span>Thumbnails, posters, brand creatives</span></li>
-      <li><b>Higgsfield · Nano Banana</b><span>AI video and image generation</span></li>
-    </ul>
-  </section>
-
-  <!-- 07 SERVICES -->
-  <section id="services" class="section" data-clip="Services">
-    <div class="sec-head">
-      <span class="tag">07 · Services</span>
-      <h2>What I can do for you</h2>
-    </div>
-    <div class="services">
-      <article>
-        <h3>Sports highlights</h3>
-        <p>Match recaps, player edits and season montages, delivered as fast as next day.</p>
-      </article>
-      <article>
-        <h3>Reels &amp; YouTube</h3>
-        <p>Vlogs, Shorts and long-form edits with captions, sound design and color.</p>
-      </article>
-      <article>
-        <h3>Ads &amp; brand creatives</h3>
-        <p>Social ads and promos that sell, with motion graphics and matching design.</p>
-      </article>
-      <article>
-        <h3>AI videos</h3>
-        <p>AI-generated scenes and product visuals, cut into a finished video.</p>
-      </article>
-      <article>
-        <h3>Graphic design</h3>
-        <p>Thumbnails, posters and social media graphics in Photoshop.</p>
-      </article>
-      <article>
-        <h3>Content planning</h3>
-        <p>A monthly content calendar, hooks and formats, so you always know what to post next.</p>
-      </article>
-    </div>
-
-    <ol class="process">
-      <li><span>01</span>Brief: send footage and references</li>
-      <li><span>02</span>Rough cut: pacing and story</li>
-      <li><span>03</span>Polish: color, sound, graphics</li>
-      <li><span>04</span>Deliver: every format you need</li>
+    <ol class="steps">
+      <li class="step reveal">
+        <span class="step-tc">00:00</span>
+        <h3>Brief</h3>
+        <p>Send your footage, references and goals. A short message is enough to start.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-tc">00:15</span>
+        <h3>Rough cut</h3>
+        <p>I build the story and pacing first, so we agree on structure before polish.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-tc">00:30</span>
+        <h3>Polish</h3>
+        <p>Color grading, sound design, motion graphics and captions.</p>
+      </li>
+      <li class="step reveal">
+        <span class="step-tc">00:45</span>
+        <h3>Deliver</h3>
+        <p>Final exports in every size you need, with revisions included.</p>
+      </li>
     </ol>
   </section>
 
-  <!-- 08 PROOF -->
-  <section id="proof" class="section" data-clip="Reviews">
-    <div class="sec-head">
-      <span class="tag">08 · Proof</span>
-      <h2>Clients &amp; reviews</h2>
+  <!-- ABOUT -->
+  <section id="about" class="section about">
+    <div class="about-grid">
+      <div>
+        <p class="eyebrow reveal">04 — About</p>
+        <h2 class="reveal">Ali Hassan</h2>
+        <p class="about-text reveal">I'm a video editor and graphic designer from Pakistan. For 3+ years I've edited sports highlights, social content and ads for clients in 55+ countries, and worked as social media manager and content creator for brands like <b>Sports Cartel</b>.</p>
+        <p class="about-text reveal">I edit in Premiere Pro, After Effects, DaVinci Resolve and CapCut, design in Photoshop, and use Higgsfield and Nano Banana for AI video. I work in English and Urdu.</p>
+      </div>
+      <dl class="stats">
+        <div class="reveal"><dt data-count="3">0</dt><dd>Years editing</dd></div>
+        <div class="reveal"><dt data-count="55">0</dt><dd>Countries served</dd></div>
+        <div class="reveal"><dt>24<small>h</small></dt><dd>Fastest delivery</dd></div>
+        <div class="reveal"><dt>EN<small>/UR</small></dt><dd>Languages</dd></div>
+      </dl>
     </div>
-    <p class="brands">Worked with <b>SPORTS CARTEL</b> and brands across Pakistan, plus clients in 55+ countries on Fiverr.</p>
-    <div class="reviews" data-gallery="reviews"></div>
+    <ul class="tools reveal" aria-label="Tools">
+      <li>Premiere Pro</li><li>After Effects</li><li>DaVinci Resolve</li><li>CapCut</li><li>Photoshop</li><li>Higgsfield</li><li>Nano Banana</li>
+    </ul>
+    <div class="reviews" id="reviews"></div>
   </section>
 
-  <!-- 09 CONTACT -->
-  <section id="contact" class="section contact" data-clip="Contact">
-    <div class="sec-head">
-      <span class="tag">09 · Contact</span>
-      <h2>Got footage? Let's cut it.</h2>
-      <p>Tell me about your project and I'll reply within a day.</p>
-    </div>
-    <div class="contact-wrap">
-      <form id="contactForm" class="form" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" id="w3fKey" value="">
-        <input type="hidden" name="subject" value="New project inquiry from hassanvisuals.com">
-        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
-        <label>Name<input name="name" required autocomplete="name"></label>
-        <label>Email<input name="email" type="email" required autocomplete="email"></label>
-        <label>What do you need?
-          <select name="service">
-            <option>Sports highlights</option>
-            <option>Reels / YouTube</option>
-            <option>Ads / brand video</option>
-            <option>AI video</option>
-            <option>Graphic design</option>
-            <option>Content planning</option>
-          </select>
-        </label>
-        <label>Project details<textarea name="message" rows="4" required></textarea></label>
-        <button class="btn" type="submit">Send message</button>
-        <p class="form-status" id="formStatus" role="status"></p>
-      </form>
-      <div class="contact-alt">
-        <a class="alt" id="waLink" href="#" target="_blank" rel="noopener"><b>WhatsApp</b><span id="waText">Message on WhatsApp</span></a>
-        <a class="alt" id="mailLink" href="#"><b>Email</b><span id="mailText">Email me</span></a>
-        <a class="alt" href="https://www.fiverr.com/hasanalistrom" target="_blank" rel="noopener"><b>Fiverr</b><span>Order a gig</span></a>
+  <!-- CONTACT -->
+  <section id="contact" class="section contact">
+    <p class="eyebrow reveal"><span class="dot"></span>Taking new projects</p>
+    <h2 class="contact-title reveal">Got footage?<br><em>Let's cut it.</em></h2>
+
+    <div class="contact-grid">
+      <div class="contact-links">
+        <button class="big-link copy reveal" id="emailBtn" type="button" hidden>
+          <span class="bl-label">Email</span>
+          <span class="bl-value" id="emailText"></span>
+          <span class="bl-act" id="emailAct">Copy</span>
+        </button>
+        <a class="big-link reveal" id="waBtn" href="#" target="_blank" rel="noopener" hidden>
+          <span class="bl-label">WhatsApp</span>
+          <span class="bl-value" id="waText"></span>
+          <span class="bl-act">↗</span>
+        </a>
+        <a class="big-link reveal" href="https://www.fiverr.com/hasanalistrom" target="_blank" rel="noopener">
+          <span class="bl-label">Fiverr</span>
+          <span class="bl-value">Order a gig</span>
+          <span class="bl-act">↗</span>
+        </a>
       </div>
+
+      <form id="contactForm" class="form reveal" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" id="w3fKey">
+        <input type="hidden" name="subject" value="New project inquiry — hassanvisuals.com">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <fieldset class="chips">
+          <legend>What do you need?</legend>
+          <label><input type="radio" name="service" value="Sports highlights" checked><span>Sports</span></label>
+          <label><input type="radio" name="service" value="Reels / YouTube"><span>Reels / YouTube</span></label>
+          <label><input type="radio" name="service" value="Ad / brand video"><span>Ad</span></label>
+          <label><input type="radio" name="service" value="AI video"><span>AI video</span></label>
+          <label><input type="radio" name="service" value="Design"><span>Design</span></label>
+        </fieldset>
+        <div class="row">
+          <label class="field"><input name="name" required autocomplete="name" placeholder=" "><span>Your name</span></label>
+          <label class="field"><input name="email" type="email" required autocomplete="email" placeholder=" "><span>Email</span></label>
+        </div>
+        <label class="field"><textarea name="message" rows="3" required placeholder=" "></textarea><span>Tell me about the project</span></label>
+        <button class="btn btn-lg magnetic" type="submit">Send brief <span aria-hidden="true">→</span></button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 
 </main>
 
 <footer class="footer">
-  <p>© <span id="year"></span> Hassan Visuals · Ali Hassan</p>
+  <span>© <span id="year"></span> Hassan Visuals — Ali Hassan</span>
+  <a href="#top">Back to top ↑</a>
 </footer>
 
-<!-- Editing timeline navigation -->
-<nav class="timeline" aria-label="Sections">
-  <div class="tl-ruler" aria-hidden="true"></div>
-  <div class="tl-track" id="tlTrack"></div>
-  <div class="tl-playhead" id="playhead" aria-hidden="true"></div>
-</nav>
-
-<!-- Video lightbox -->
-<dialog id="player" class="player">
-  <button class="player-close" aria-label="Close video">×</button>
-  <div class="player-frame" id="playerFrame"></div>
+<!-- Player -->
+<dialog class="player" id="player" aria-label="Video player">
+  <div class="player-top">
+    <span class="player-title" id="playerTitle"></span>
+    <span class="player-count" id="playerCount"></span>
+    <button class="player-btn" id="playerClose" aria-label="Close">✕</button>
+  </div>
+  <div class="player-stage" id="playerStage"></div>
+  <button class="player-nav prev" id="playerPrev" aria-label="Previous video">←</button>
+  <button class="player-nav next" id="playerNext" aria-label="Next video">→</button>
 </dialog>
 
 <script src="/content.js"></script>
