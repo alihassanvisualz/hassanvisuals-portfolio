@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/styles.css?v=4">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 
 <script type="application/ld+json">
@@ -47,22 +47,10 @@
 
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Intro: film leader countdown -->
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/></svg></div>
-  <div class="intro-num" id="introNum">3</div>
-  <div class="intro-cross"></div>
-  <p class="intro-label">Hassan Visuals · Rolling</p>
-  <button class="intro-skip" id="introSkip" type="button">Skip</button>
-</div>
-
-<div class="progress" id="progress" aria-hidden="true"></div>
-<div class="cursor" id="cursor" aria-hidden="true"><span id="cursorLabel"></span></div>
-
 <header class="nav" id="nav">
   <a href="#top" class="logo" aria-label="Hassan Visuals, back to top">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3v6.5h8V4h3v16h-3v-6.5H8V20H5z"/></svg>
-    <span>Hassan<b>Visuals</b></span>
+    <span class="logo-mark" aria-hidden="true">HV</span>
+    <span>Hassan Visuals</span>
   </a>
   <nav aria-label="Main">
     <ul class="nav-links">
@@ -73,8 +61,7 @@
     </ul>
   </nav>
   <div class="nav-right">
-    <span class="status"><i></i>Booking now</span>
-    <a class="btn btn-sm magnetic" href="#contact">Start a project</a>
+    <a class="btn btn-sm" href="#contact">Start a project</a>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
   </div>
 </header>
@@ -89,57 +76,39 @@
 
 <main id="main">
 
-  <!-- HERO: scroll-driven frame -->
+  <!-- HERO -->
   <section id="top" class="hero">
-    <div class="hero-sticky">
-      <div class="hero-copy">
-        <p class="eyebrow reveal"><span class="dot"></span>Video editor · Pakistan → worldwide</p>
-        <h1 class="hero-title">
-          <span class="line"><span>Cut for</span></span>
-          <span class="line"><span>the <em>replay.</em></span></span>
-        </h1>
-        <p class="hero-sub reveal">Sports highlights, Reels, ads and AI videos, edited so people watch to the end and hit replay.</p>
+    <div class="hero-copy">
+      <p class="eyebrow reveal">Video editor &amp; graphic designer</p>
+      <h1 class="hero-title reveal">Video editing for sports teams, creators and <em>brands.</em></h1>
+      <p class="hero-sub reveal">I'm Ali Hassan. I edit sports highlights, Reels, YouTube videos, ads and AI videos, and design thumbnails and posters, for clients in 55+ countries.</p>
+      <div class="hero-actions reveal">
+        <a class="btn" href="#work">View work</a>
+        <a class="btn btn-ghost" href="#contact">Start a project</a>
       </div>
+      <dl class="hero-facts reveal">
+        <div><dt>3+ years</dt><dd>Editing experience</dd></div>
+        <div><dt>55+</dt><dd>Countries served</dd></div>
+        <div><dt>24 hours</dt><dd>Fastest delivery</dd></div>
+      </dl>
+    </div>
 
-      <div class="frame" id="heroFrame">
-        <div class="frame-media" id="heroMedia">
-          <div class="frame-ph">
-            <span>Showreel</span>
-            <small>Add your reel in content.js</small>
-          </div>
-        </div>
-        <div class="hud" aria-hidden="true">
-          <span class="hud-rec"><i></i>REC</span>
-          <span class="hud-tc" id="heroTc">00:00:00:00</span>
-          <span class="hud-corner tl"></span><span class="hud-corner tr"></span><span class="hud-corner bl"></span><span class="hud-corner br"></span>
-        </div>
-        <button class="frame-play magnetic" id="reelPlay" type="button" data-cursor="Play">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <span>Play showreel</span>
-        </button>
+    <div class="frame reveal" id="heroFrame">
+      <div class="frame-media" id="heroMedia">
+        <div class="frame-ph"><small>Showreel</small></div>
       </div>
-
-      <div class="hero-foot">
-        <span>Scroll</span>
-        <span class="hero-line"></span>
-        <span>3+ yrs · 55+ countries</span>
-      </div>
+      <button class="frame-play" id="reelPlay" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <span>Watch showreel</span>
+      </button>
     </div>
   </section>
-
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Sports highlights</span><span>Reels &amp; Shorts</span><span>YouTube</span><span>Ads</span><span>AI video</span><span>Motion graphics</span><span>Color grading</span><span>Thumbnails</span>
-      <span>Sports highlights</span><span>Reels &amp; Shorts</span><span>YouTube</span><span>Ads</span><span>AI video</span><span>Motion graphics</span><span>Color grading</span><span>Thumbnails</span>
-    </div>
-  </div>
 
   <!-- WORK -->
   <section id="work" class="section">
     <div class="sec-head">
-      <p class="eyebrow reveal">01 — Selected work</p>
-      <h2 class="reveal">Edits that keep<br>people watching</h2>
+      <p class="eyebrow reveal">Selected work</p>
+      <h2 class="reveal">Recent projects</h2>
     </div>
     <div class="filters reveal" role="tablist" aria-label="Filter work" id="filters"></div>
     <div class="work-grid" id="workGrid"></div>
@@ -150,8 +119,8 @@
   <section id="services" class="section">
     <div class="sec-head split">
       <div>
-        <p class="eyebrow reveal">02 — Services</p>
-        <h2 class="reveal">What I make</h2>
+        <p class="eyebrow reveal">Services</p>
+        <h2 class="reveal">What I offer</h2>
       </div>
       <p class="sec-lede reveal">One editor from first cut to final export, with no agency in between.</p>
     </div>
@@ -204,27 +173,27 @@
   <!-- PROCESS -->
   <section id="process" class="section process">
     <div class="sec-head">
-      <p class="eyebrow reveal">03 — Process</p>
-      <h2 class="reveal">From raw footage<br>to final cut</h2>
+      <p class="eyebrow reveal">Process</p>
+      <h2 class="reveal">How a project works</h2>
     </div>
     <ol class="steps">
       <li class="step reveal">
-        <span class="step-tc">00:00</span>
+        <span class="step-tc">Step 01</span>
         <h3>Brief</h3>
         <p>Send your footage, references and goals. A short message is enough to start.</p>
       </li>
       <li class="step reveal">
-        <span class="step-tc">00:15</span>
+        <span class="step-tc">Step 02</span>
         <h3>Rough cut</h3>
         <p>I build the story and pacing first, so we agree on structure before polish.</p>
       </li>
       <li class="step reveal">
-        <span class="step-tc">00:30</span>
+        <span class="step-tc">Step 03</span>
         <h3>Polish</h3>
         <p>Color grading, sound design, motion graphics and captions.</p>
       </li>
       <li class="step reveal">
-        <span class="step-tc">00:45</span>
+        <span class="step-tc">Step 04</span>
         <h3>Deliver</h3>
         <p>Final exports in every size you need, with revisions included.</p>
       </li>
@@ -235,7 +204,7 @@
   <section id="about" class="section about">
     <div class="about-grid">
       <div>
-        <p class="eyebrow reveal">04 — About</p>
+        <p class="eyebrow reveal">About</p>
         <h2 class="reveal">Ali Hassan</h2>
         <p class="about-text reveal">I'm a video editor and graphic designer from Pakistan. For 3+ years I've edited sports highlights, social content and ads for clients in 55+ countries, and worked as social media manager and content creator for brands like <b>Sports Cartel</b>.</p>
         <p class="about-text reveal">I edit in Premiere Pro, After Effects, DaVinci Resolve and CapCut, design in Photoshop, and use Higgsfield and Nano Banana for AI video. I work in English and Urdu.</p>
@@ -255,8 +224,9 @@
 
   <!-- CONTACT -->
   <section id="contact" class="section contact">
-    <p class="eyebrow reveal"><span class="dot"></span>Taking new projects</p>
-    <h2 class="contact-title reveal">Got footage?<br><em>Let's cut it.</em></h2>
+    <p class="eyebrow reveal">Contact</p>
+    <h2 class="contact-title reveal">Let's work on your <em>next video.</em></h2>
+    <p class="sec-lede contact-lede reveal">Share a short brief and I'll reply within a day with timing and a quote.</p>
 
     <div class="contact-grid">
       <div class="contact-links">
@@ -294,7 +264,7 @@
           <label class="field"><input name="email" type="email" required autocomplete="email" placeholder=" "><span>Email</span></label>
         </div>
         <label class="field"><textarea name="message" rows="3" required placeholder=" "></textarea><span>Tell me about the project</span></label>
-        <button class="btn btn-lg magnetic" type="submit">Send brief <span aria-hidden="true">→</span></button>
+        <button class="btn btn-lg" type="submit">Send brief <span aria-hidden="true">→</span></button>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -319,7 +289,7 @@
   <button class="player-nav next" id="playerNext" aria-label="Next video">→</button>
 </dialog>
 
-<script src="/content.js?v=2"></script>
-<script src="/script.js?v=3"></script>
+<script src="/content.js?v=4"></script>
+<script src="/script.js?v=4"></script>
 </body>
 </html>

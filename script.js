@@ -5,45 +5,17 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const ease = t => 1 - Math.pow(1 - t, 3);
+    const ease = t => 1 - Math.pow(1 - t, 3);
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
   if (reduce) root.classList.add("reduce");
 
-  const store = {
-    get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
-    set(k, v) { try { sessionStorage.setItem(k, v); } catch {} }
-  };
   const ytId = id => encodeURIComponent(String(id).trim());
   const ytThumb = id => `https://i.ytimg.com/vi/${ytId(id)}/hqdefault.jpg`;
   const ratioOf = r => { const [w, h] = String(r || "16:9").split(":").map(Number); return w > 0 && h > 0 ? [w, h] : [16, 9]; };
 
-  /* ================= Intro ================= */
-  const intro = $("#intro");
-  function endIntro() {
-    if (!intro || intro.classList.contains("done")) return;
-    intro.classList.add("done");
-    document.body.classList.remove("locked");
-    store.set("hv_intro", "1");
-    requestAnimationFrame(() => root.classList.add("ready"));
-  }
-  if (intro && !reduce && !store.get("hv_intro")) {
-    document.body.classList.add("locked");
-    const num = $("#introNum");
-    let n = 3;
-    const tick = setInterval(() => {
-      n -= 1;
-      if (n > 0) num.textContent = n;
-      else { clearInterval(tick); endIntro(); }
-    }, 600);
-    $("#introSkip").addEventListener("click", () => { clearInterval(tick); endIntro(); });
-    addEventListener("keydown", e => { if (e.key === "Escape") { clearInterval(tick); endIntro(); } }, { once: true });
-  } else if (intro) {
-    intro.classList.add("done");
-    requestAnimationFrame(() => root.classList.add("ready"));
-  }
+  requestAnimationFrame(() => root.classList.add("ready"));
 
   /* ================= Showreel ================= */
   const reel = S.showreel || {};
@@ -77,7 +49,7 @@
       : `<div class="work-ph" style="--gc:${tint};--gx:${20 + (i * 23) % 60}%;--gy:${15 + (i * 37) % 60}%"><b>${esc(it.title)}</b></div>`;
     const hover = it.video ? `<video data-src="${esc(it.video)}" muted loop playsinline preload="none"></video>` : "";
     const label = isVideo || !it.image ? "Play" : "View";
-    return `<button class="work reveal" type="button" data-i="${i}" data-cat="${esc(it.category)}" data-cursor="${label}" aria-label="${label} ${esc(it.title)}">
+    return `<button class="work reveal" type="button" data-i="${i}" data-cat="${esc(it.category)}" aria-label="${label} ${esc(it.title)}">
       <div class="work-media" style="--ar:${(h / w) * 100}%">
         ${media}${hover}
         <div class="work-badges"><span>${esc(it.category)}</span>${it.length ? `<span>${esc(it.length)}</span>` : ""}</div>
@@ -245,76 +217,17 @@
     ["work", "services", "process", "about", "contact"].forEach(id => { const s = document.getElementById(id); if (s) so.observe(s); });
   }
 
-  /* ================= Scroll: progress, nav, hero ================= */
-  const prog = $("#progress"), hero = $("#top"), frame = $("#heroFrame"), copy = $(".hero-copy"), tc = $("#heroTc");
-  const corners = $$(".hud-corner.tl,.hud-corner.tr", frame);
-  let lastY = scrollY, base = null, ticking = false;
-  const pad2 = n => String(Math.floor(n)).padStart(2, "0");
-
-  const sticky = $(".hero-sticky"), foot = $(".hero-foot");
-  function measure() {
-    ["left", "top", "width", "height", "right", "bottom", "borderRadius"].forEach(k => (frame.style[k] = ""));
-    const r = frame.getBoundingClientRect(), sr = sticky.getBoundingClientRect();
-    base = { x: r.left - sr.left, y: r.top - sr.top, w: r.width, h: r.height };
-  }
-
+  /* ================= Scroll: nav ================= */
+  let lastY = scrollY, ticking = false;
   function onScroll() {
     ticking = false;
-    const y = scrollY, max = root.scrollHeight - innerHeight;
-    prog.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    const y = scrollY;
+    nav.classList.toggle("scrolled", y > 8);
     if (menu.hidden) nav.classList.toggle("hide", y > lastY && y > 400 && !nav.matches(":focus-within"));
     lastY = y;
-
-    if (reduce || !base) return;
-    const range = hero.offsetHeight - innerHeight;
-    const p = clamp((y - hero.offsetTop) / (range || 1), 0, 1);
-    const e = ease(clamp(p / .75, 0, 1));
-    // target: full-bleed 16:9 centred, fit inside viewport
-    const vw = innerWidth, vh = innerHeight;
-    let tw = vw, th = vw * 9 / 16;
-    if (th > vh) { th = vh; tw = vh * 16 / 9; }
-    const tx = (vw - tw) / 2, ty = (vh - th) / 2;
-    // animate the real box (not scale) so text and video stay sharp
-    frame.style.right = "auto"; frame.style.bottom = "auto";
-    frame.style.left = `${lerp(base.x, tx, e)}px`;
-    frame.style.top = `${lerp(base.y, ty, e)}px`;
-    frame.style.width = `${lerp(base.w, tw, e)}px`;
-    frame.style.height = `${lerp(base.h, th, e)}px`;
-    frame.style.borderRadius = `${lerp(14, 0, e)}px`;
-    foot.style.opacity = String(1 - clamp(p * 4, 0, 1));
-    copy.style.opacity = String(1 - clamp(p * 2.2, 0, 1));
-    copy.style.transform = `translateY(${-p * 120}px)`;
-    corners.forEach(c => (c.style.opacity = e > .6 ? 1 : 0));
-    const secs = p * 60;
-    tc.textContent = `00:00:${pad2(secs)}:${pad2((secs * 25) % 25)}`;
   }
-  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
-  addEventListener("scroll", req, { passive: true });
-  addEventListener("resize", () => { if (!reduce) measure(); req(); });
-  if (!reduce) { measure(); addEventListener("load", () => { measure(); onScroll(); }); }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
-
-  /* ================= Cursor + magnetic ================= */
-  if (fine && !reduce) {
-    const cur = $("#cursor"), lab = $("#cursorLabel");
-    let mx = -100, my = -100, x = -100, y = -100;
-    addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; cur.classList.add("on"); }, { passive: true });
-    document.addEventListener("pointerleave", () => cur.classList.remove("on"));
-    const loop = () => { x += (mx - x) * .2; y += (my - y) * .2; cur.style.transform = `translate(${x}px,${y}px)`; requestAnimationFrame(loop); };
-    loop();
-    document.addEventListener("pointerover", e => {
-      const t = e.target.closest("[data-cursor]");
-      cur.classList.toggle("big", !!t); lab.textContent = t ? t.dataset.cursor : "";
-    });
-    $$(".magnetic").forEach(el => {
-      el.addEventListener("pointermove", e => {
-        const r = el.getBoundingClientRect();
-        const dx = (e.clientX - r.left - r.width / 2) * .25, dy = (e.clientY - r.top - r.height / 2) * .35;
-        el.style.translate = `${dx}px ${dy}px`;
-      });
-      el.addEventListener("pointerleave", () => (el.style.translate = ""));
-    });
-  }
 
   $("#year").textContent = new Date().getFullYear();
 })();
