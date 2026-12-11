@@ -152,7 +152,7 @@ h1 em,h2 em{font-style:normal;color:var(--accent)}
 .filter:hover{color:var(--text);border-color:rgba(244,243,239,.35)}
 .filter sup{font-size:11px;margin-left:5px;opacity:.6;vertical-align:baseline}
 .work-viewport{overflow:hidden}
-.work-grid{display:flex;gap:20px;padding-left:max(var(--pad),calc((100% - var(--max))/2));will-change:transform}
+.work-grid{display:flex;align-items:flex-start;gap:20px;padding-left:max(var(--pad),calc((100% - var(--max))/2));will-change:transform}
 .work-grid::after{content:"";flex:0 0 max(var(--pad),calc((100vw - var(--max))/2))}
 html:not(.work-pinned) .work-grid{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
 html:not(.work-pinned) .work-grid::-webkit-scrollbar{display:none}
@@ -173,9 +173,9 @@ html:not(.work-pinned) .work-grid::-webkit-scrollbar{display:none}
 .work:hover .work-play,.work:focus-visible .work-play{opacity:1;transform:none}
 @media (hover:none){.work-play{opacity:.95;transform:scale(.85)}}
 .work-info{padding:16px 2px 0}
-.work-info h3{font:600 18px/1.3 var(--display);letter-spacing:-.01em;transition:color .25s}
+.work-info h3{font:600 18px/1.3 var(--display);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .25s}
 .work:hover .work-info h3{color:var(--accent)}
-.work-info p{font-size:13px;color:var(--muted);margin-top:4px}
+.work-info p{font-size:13px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .work-info p span{opacity:.7}
 .work-foot{display:flex;align-items:center;gap:24px;margin-top:28px}
 .work-bar{flex:1;height:2px;background:var(--line-2);border-radius:2px;overflow:hidden}
