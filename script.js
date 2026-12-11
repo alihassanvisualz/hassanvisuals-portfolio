@@ -5,7 +5,8 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-    const ease = t => 1 - Math.pow(1 - t, 3);
+    const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => 1 - Math.pow(1 - t, 3);
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -30,7 +31,7 @@
   /* ================= Work ================= */
   const items = Array.isArray(S.work) ? S.work : [];
   const cats = ["All", ...(S.categories || [...new Set(items.map(i => i.category))])];
-  const tints = ["rgba(214,180,124,.12)", "rgba(140,165,200,.11)", "rgba(190,170,150,.10)", "rgba(160,160,175,.10)", "rgba(200,190,170,.09)"];
+  const tints = ["rgba(199,255,61,.16)", "rgba(199,255,61,.08)", "rgba(244,243,239,.08)", "rgba(199,255,61,.12)", "rgba(244,243,239,.05)"];
   const grid = $("#workGrid"), filters = $("#filters");
   let active = "All";
 
@@ -45,17 +46,18 @@
     const isVideo = !!(it.video || it.youtube);
     const tint = tints[i % tints.length];
     const media = poster
-      ? `<img src="${esc(poster)}" alt="${esc(it.title)}" loading="lazy" decoding="async">`
-      : `<div class="work-ph" style="--gc:${tint};--gx:${20 + (i * 23) % 60}%;--gy:${15 + (i * 37) % 60}%"><b>${esc(it.title)}</b></div>`;
+      ? `<img src="${esc(poster)}" alt="${esc(it.title)}" loading="lazy" decoding="async" draggable="false">`
+      : `<div class="work-ph" style="--gc:${tint};--gx:${20 + (i * 23) % 60}%;--gy:${15 + (i * 37) % 60}%"><b>${esc(it.category)}</b></div>`;
     const hover = it.video ? `<video data-src="${esc(it.video)}" muted loop playsinline preload="none"></video>` : "";
     const label = isVideo || !it.image ? "Play" : "View";
-    return `<button class="work reveal" type="button" data-i="${i}" data-cat="${esc(it.category)}" aria-label="${label} ${esc(it.title)}">
-      <div class="work-media" style="--ar:${(h / w) * 100}%">
+    return `<button class="work" type="button" data-i="${i}" data-cat="${esc(it.category)}" style="--r:${w / h}" aria-label="${label} ${esc(it.title)}">
+      <div class="work-media">
         ${media}${hover}
-        <div class="work-badges"><span>${esc(it.category)}</span>${it.length ? `<span>${esc(it.length)}</span>` : ""}</div>
+        <span class="work-n">${String(i + 1).padStart(2, "0")}</span>
+        ${it.length ? `<span class="work-len">${esc(it.length)}</span>` : ""}
         ${it.image && !isVideo ? "" : `<span class="work-play" aria-hidden="true"></span>`}
       </div>
-      <div class="work-info"><h3>${esc(it.title)}</h3><p>${esc(it.client || "")}</p></div>
+      <div class="work-info"><h3>${esc(it.title)}</h3><p>${esc(it.client || "")} <span>· ${esc(it.category)}</span></p></div>
     </button>`;
   }).join("");
 
@@ -66,9 +68,50 @@
     $$(".work", grid).forEach(w => {
       const show = active === "All" || w.dataset.cat === active;
       w.classList.toggle("out", !show);
-      if (show) { w.classList.add("in"); }
     });
+    layoutWork();
+    if (mode === "pin") { const top = workSec.offsetTop; if (scrollY > top) scrollTo({ top, behavior: "smooth" }); }
+    else grid.scrollTo({ left: 0, behavior: "smooth" });
   });
+
+  /* horizontal reel: pinned on desktop, swipe on touch */
+  const workSec = $("#work"), viewport = $(".work-viewport"), bar = $("#workBar"), count = $("#workCount");
+  let mode = "swipe", dist = 0;
+  const pinMQ = matchMedia("(min-width: 861px) and (hover: hover) and (pointer: fine)");
+  const visibleCards = () => $$(".work:not(.out)", grid);
+  function layoutWork() {
+    mode = pinMQ.matches && !reduce ? "pin" : "swipe";
+    root.classList.toggle("work-pinned", mode === "pin");
+    grid.style.transform = "";
+    if (mode === "pin") {
+      dist = Math.max(0, grid.scrollWidth - viewport.clientWidth);
+      workSec.style.height = `${innerHeight + dist}px`;
+    } else { dist = 0; workSec.style.height = ""; }
+    updWork();
+  }
+  function workProgress() {
+    if (mode === "pin") return dist ? clamp((scrollY - workSec.offsetTop) / dist, 0, 1) : 0;
+    const m = grid.scrollWidth - grid.clientWidth; return m > 0 ? grid.scrollLeft / m : 0;
+  }
+  function updWork() {
+    const p = workProgress();
+    if (mode === "pin") grid.style.transform = `translate3d(${(-p * dist).toFixed(1)}px,0,0)`;
+    bar.style.transform = `scaleX(${Math.max(p, .02)})`;
+    const n = visibleCards().length;
+    count.textContent = `${String(n ? Math.round(p * (n - 1)) + 1 : 0).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
+  }
+  function stepWork(d) {
+    const c = visibleCards()[0]; const px = (c ? c.offsetWidth : 400) + 20;
+    if (mode === "pin") scrollBy({ top: d * px, behavior: "smooth" });
+    else grid.scrollBy({ left: d * px, behavior: "smooth" });
+  }
+  $("#workPrev").addEventListener("click", () => stepWork(-1));
+  $("#workNext").addEventListener("click", () => stepWork(1));
+  grid.addEventListener("scroll", () => { if (mode === "swipe") updWork(); }, { passive: true });
+  pinMQ.addEventListener?.("change", layoutWork);
+  addEventListener("resize", layoutWork);
+  addEventListener("load", layoutWork);
+  layoutWork();
 
   // hover previews for uploaded mp4s
   if (fine) {
@@ -217,16 +260,49 @@
     ["work", "services", "process", "about", "contact"].forEach(id => { const s = document.getElementById(id); if (s) so.observe(s); });
   }
 
-  /* ================= Scroll: nav ================= */
-  let lastY = scrollY, ticking = false;
+  /* ================= Scroll: nav, hero ================= */
+  const hero = $("#top"), frame = $("#heroFrame"), copy = $(".hero-copy"), tc = $("#heroTc");
+  const corners = $$(".hud-corner.tl,.hud-corner.tr", frame);
+  const sticky = $(".hero-sticky"), foot = $(".hero-foot");
+  let lastY = scrollY, base = null, ticking = false;
+  const pad2 = n => String(Math.floor(n)).padStart(2, "0");
+  function measure() {
+    ["left", "top", "width", "height", "right", "bottom", "borderRadius"].forEach(k => (frame.style[k] = ""));
+    const r = frame.getBoundingClientRect(), sr = sticky.getBoundingClientRect();
+    base = { x: r.left - sr.left, y: r.top - sr.top, w: r.width, h: r.height };
+  }
   function onScroll() {
     ticking = false;
     const y = scrollY;
     nav.classList.toggle("scrolled", y > 8);
     if (menu.hidden) nav.classList.toggle("hide", y > lastY && y > 400 && !nav.matches(":focus-within"));
     lastY = y;
+    if (mode === "pin") updWork();
+    if (reduce || !base) return;
+    const range = hero.offsetHeight - innerHeight;
+    const p = clamp((y - hero.offsetTop) / (range || 1), 0, 1);
+    const e = ease(clamp(p / .75, 0, 1));
+    const vw = innerWidth, vh = innerHeight;
+    let tw = vw, th = vw * 9 / 16;
+    if (th > vh) { th = vh; tw = vh * 16 / 9; }
+    const tx = (vw - tw) / 2, ty = (vh - th) / 2;
+    frame.style.right = "auto"; frame.style.bottom = "auto";
+    frame.style.left = `${lerp(base.x, tx, e)}px`;
+    frame.style.top = `${lerp(base.y, ty, e)}px`;
+    frame.style.width = `${lerp(base.w, tw, e)}px`;
+    frame.style.height = `${lerp(base.h, th, e)}px`;
+    frame.style.borderRadius = `${lerp(12, 0, e)}px`;
+    foot.style.opacity = String(1 - clamp(p * 4, 0, 1));
+    copy.style.opacity = String(1 - clamp(p * 2.2, 0, 1));
+    copy.style.transform = `translateY(${-p * 120}px)`;
+    corners.forEach(c => (c.style.opacity = e > .6 ? 1 : 0));
+    const secs = p * 60;
+    tc.textContent = `00:00:${pad2(secs)}:${pad2((secs * 25) % 25)}`;
   }
-  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+  addEventListener("scroll", req, { passive: true });
+  addEventListener("resize", () => { if (!reduce) measure(); req(); });
+  if (!reduce) { measure(); addEventListener("load", () => { measure(); onScroll(); }); }
   onScroll();
 
   $("#year").textContent = new Date().getFullYear();

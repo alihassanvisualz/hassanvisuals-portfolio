@@ -6,7 +6,7 @@
 <title>Hassan Visuals | Ali Hassan, Sports &amp; Social Media Video Editor</title>
 <meta name="description" content="Ali Hassan (Hassan Visuals) edits sports highlights, Reels, YouTube videos, ads and AI videos, and designs thumbnails and posters. Premiere Pro, After Effects, DaVinci Resolve, CapCut, Photoshop.">
 <link rel="canonical" href="https://hassanvisuals.com/">
-<meta name="theme-color" content="#0c0d0f">
+<meta name="theme-color" content="#101010">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=4">
+<link rel="stylesheet" href="/styles.css?v=5">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 
 <script type="application/ld+json">
@@ -76,43 +76,76 @@
 
 <main id="main">
 
-  <!-- HERO -->
+  <!-- HERO: scroll-driven frame -->
   <section id="top" class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow reveal">Video editor &amp; graphic designer</p>
-      <h1 class="hero-title reveal">Video editing for sports teams, creators and <em>brands.</em></h1>
-      <p class="hero-sub reveal">I'm Ali Hassan. I edit sports highlights, Reels, YouTube videos, ads and AI videos, and design thumbnails and posters, for clients in 55+ countries.</p>
-      <div class="hero-actions reveal">
-        <a class="btn" href="#work">View work</a>
-        <a class="btn btn-ghost" href="#contact">Start a project</a>
+    <div class="hero-sticky">
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span class="dot"></span>Video editor · Pakistan → worldwide</p>
+        <h1 class="hero-title">
+          <span class="line"><span>Cut for</span></span>
+          <span class="line"><span>the <em>replay.</em></span></span>
+        </h1>
+        <p class="hero-sub reveal">Sports highlights, Reels, ads and AI videos, edited so people watch to the end and hit replay.</p>
       </div>
-      <dl class="hero-facts reveal">
-        <div><dt>3+ years</dt><dd>Editing experience</dd></div>
-        <div><dt>55+</dt><dd>Countries served</dd></div>
-        <div><dt>24 hours</dt><dd>Fastest delivery</dd></div>
-      </dl>
-    </div>
 
-    <div class="frame reveal" id="heroFrame">
-      <div class="frame-media" id="heroMedia">
-        <div class="frame-ph"><small>Showreel</small></div>
+      <div class="frame" id="heroFrame">
+        <div class="frame-media" id="heroMedia">
+          <div class="frame-ph">
+            <span>Showreel</span>
+            <small>Showreel</small>
+          </div>
+        </div>
+        <div class="hud" aria-hidden="true">
+          <span class="hud-rec"><i></i>REC</span>
+          <span class="hud-tc" id="heroTc">00:00:00:00</span>
+          <span class="hud-corner tl"></span><span class="hud-corner tr"></span><span class="hud-corner bl"></span><span class="hud-corner br"></span>
+        </div>
+        <button class="frame-play" id="reelPlay" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <span>Play showreel</span>
+        </button>
       </div>
-      <button class="frame-play" id="reelPlay" type="button">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        <span>Watch showreel</span>
-      </button>
+
+      <div class="hero-foot">
+        <span>Scroll</span>
+        <span class="hero-line"></span>
+        <span>3+ yrs · 55+ countries</span>
+      </div>
     </div>
   </section>
 
-  <!-- WORK -->
-  <section id="work" class="section">
-    <div class="sec-head">
-      <p class="eyebrow reveal">Selected work</p>
-      <h2 class="reveal">Recent projects</h2>
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Sports highlights</span><span>Reels &amp; Shorts</span><span>YouTube</span><span>Ads</span><span>AI video</span><span>Motion graphics</span><span>Color grading</span><span>Thumbnails</span>
+      <span>Sports highlights</span><span>Reels &amp; Shorts</span><span>YouTube</span><span>Ads</span><span>AI video</span><span>Motion graphics</span><span>Color grading</span><span>Thumbnails</span>
     </div>
-    <div class="filters reveal" role="tablist" aria-label="Filter work" id="filters"></div>
-    <div class="work-grid" id="workGrid"></div>
-    <p class="work-more reveal">More on <a href="https://www.fiverr.com/hasanalistrom" target="_blank" rel="noopener">Fiverr ↗</a></p>
+  </div>
+
+
+  <!-- WORK: horizontal reel -->
+  <section id="work" class="section work-sec">
+    <div class="work-sticky">
+      <div class="work-head">
+        <div>
+          <p class="eyebrow reveal">Selected work</p>
+          <h2 class="reveal">Recent <em>projects</em></h2>
+        </div>
+        <div class="work-ctrl reveal">
+          <span class="work-count" id="workCount">01 / 10</span>
+          <button class="work-arrow" id="workPrev" type="button" aria-label="Previous projects">←</button>
+          <button class="work-arrow" id="workNext" type="button" aria-label="Next projects">→</button>
+        </div>
+      </div>
+      <div class="filters reveal" role="tablist" aria-label="Filter work" id="filters"></div>
+      <div class="work-viewport">
+        <div class="work-grid" id="workGrid"></div>
+      </div>
+      <div class="work-foot">
+        <div class="work-bar"><i id="workBar"></i></div>
+        <p class="work-more">More on <a href="https://www.fiverr.com/hasanalistrom" target="_blank" rel="noopener">Fiverr ↗</a></p>
+      </div>
+    </div>
   </section>
 
   <!-- SERVICES -->
@@ -289,7 +322,7 @@
   <button class="player-nav next" id="playerNext" aria-label="Next video">→</button>
 </dialog>
 
-<script src="/content.js?v=4"></script>
-<script src="/script.js?v=4"></script>
+<script src="/content.js?v=5"></script>
+<script src="/script.js?v=5"></script>
 </body>
 </html>
